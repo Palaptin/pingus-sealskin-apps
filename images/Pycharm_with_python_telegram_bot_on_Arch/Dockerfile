@@ -119,23 +119,42 @@ RUN mkdir -p /home/abc/.config/JetBrains/PyCharm2026.3/options && \
         > /home/abc/.config/JetBrains/PyCharm2026.3/options/other.xml && \
     chown -R abc:abc /home/abc/.config
 
+
 # --------------------------------------------------
 # Python packages
 # --------------------------------------------------
 
-RUN sudo -u abc python -m pip install \
-    --user \
-    --break-system-packages \
-    --upgrade \
-    'sqlalchemy[asyncio]' \
-    asyncmy \
-    'python-telegram-bot[all]'
+RUN mkdir -p \
+    /home/abc/.local \
+    /home/abc/.cache/pip && \
+    chown -R abc:abc /home/abc/.local /home/abc/.cache
+
+RUN su -s /bin/bash abc -c '\
+    export HOME=/home/abc && \
+    export XDG_CACHE_HOME=/home/abc/.cache && \
+    export PYTHONUSERBASE=/home/abc/.local && \
+    python -m pip install \
+        --user \
+        --break-system-packages \
+        --no-cache-dir \
+        --upgrade \
+        "sqlalchemy[asyncio]" \
+        asyncmy \
+        "python-telegram-bot[all]" \
+'
+
+
 
 # --------------------------------------------------
 # Additional AUR packages
 # --------------------------------------------------
 
-RUN sudo -u abc yay -S --noconfirm \
-    python-types-pyyaml \
-    sqlacodegen
+RUN su -s /bin/bash abc -c '\
+    export HOME=/home/abc && \
+    export XDG_CACHE_HOME=/home/abc/.cache && \
+    yay -S --noconfirm \
+        python-types-pyyaml \
+        sqlacodegen \
+'
+
 
