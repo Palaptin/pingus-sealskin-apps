@@ -81,10 +81,31 @@ RUN mkdir -p /etc/xdg/autostart && \
 # Install PyCharm plugins
 # --------------------------------------------------
 
-RUN sudo -u abc pycharm installPlugins me.lensvol.blackconnect && \
-    sudo -u abc pycharm installPlugins org.sonarlint.idea && \
-    sudo -u abc pycharm installPlugins com.codeium.intellij && \
-    sudo -u abc pycharm installPlugins com.leinardi.pycharm.mypy
+# Prepare PyCharm configuration directories
+RUN mkdir -p \
+    /home/abc/.config \
+    /home/abc/.cache \
+    /home/abc/.local/share \
+    /tmp/xdg-runtime-abc && \
+    chown -R abc:abc \
+    /home/abc/.config \
+    /home/abc/.cache \
+    /home/abc/.local \
+    /tmp/xdg-runtime-abc && \
+    chmod 700 /tmp/xdg-runtime-abc
+
+# Install PyCharm plugins
+RUN su -s /bin/bash abc -c '\
+    export HOME=/home/abc && \
+    export XDG_CONFIG_HOME=/home/abc/.config && \
+    export XDG_CACHE_HOME=/home/abc/.cache && \
+    export XDG_DATA_HOME=/home/abc/.local/share && \
+    export XDG_RUNTIME_DIR=/tmp/xdg-runtime-abc && \
+    pycharm installPlugins me.lensvol.blackconnect && \
+    pycharm installPlugins org.sonarlint.idea && \
+    pycharm installPlugins com.codeium.intellij && \
+    pycharm installPlugins com.leinardi.pycharm.mypy \
+'
 
 # --------------------------------------------------
 # BlackConnect configuration
