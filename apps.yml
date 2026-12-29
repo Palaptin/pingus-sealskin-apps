@@ -1,1 +1,22 @@
-.
+apps:
+  - id: pycharm-arch
+    name: PyCharm Community - Arch XFCE
+    url: https://www.jetbrains.com/pycharm/
+    provider: docker
+
+    provider_config:
+      image: ghcr.io/DEIN-GITHUB-USER/selkies-pycharm:latest
+      port: 3000
+      type: app
+
+      nvidia_support: true
+      dri3_support: true
+
+      autostart: true
+      url_support: false
+      open_support: true
+
+      extensions:
+        - py
+        - pyw
+        - ipynb
