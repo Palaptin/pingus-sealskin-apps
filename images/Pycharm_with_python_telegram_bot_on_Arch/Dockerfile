@@ -46,11 +46,17 @@ RUN grep -qxF 'de_DE.UTF-8 UTF-8' /etc/locale.gen || \
 # Install yay
 # --------------------------------------------------
 
-RUN git clone https://aur.archlinux.org/yay-git.git /tmp/yay-git && \
+# Build and install yay as user abc
+RUN mkdir -p /tmp/go-cache /tmp/go-mod-cache /tmp/yay-git && \
+    chown -R abc:abc /tmp/go-cache /tmp/go-mod-cache /tmp/yay-git && \
+    git clone https://aur.archlinux.org/yay-git.git /tmp/yay-git && \
     chown -R abc:abc /tmp/yay-git && \
     su -s /bin/bash abc -c \
-        'cd /tmp/yay-git && makepkg -si --noconfirm' && \
-    rm -rf /tmp/yay-git
+        'cd /tmp/yay-git && \
+         export GOCACHE=/tmp/go-cache && \
+         export GOMODCACHE=/tmp/go-mod-cache && \
+         makepkg -si --noconfirm' && \
+    rm -rf /tmp/yay-git /tmp/go-cache /tmp/go-mod-cache
 
 # --------------------------------------------------
 # PyCharm desktop entry
