@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+# Start PyCharm in the Wayland desktop.
+if [[ -n "${SEALSKIN_FILE:-}" ]]; then
+    exec /usr/bin/pycharm "$SEALSKIN_FILE"
+fi
+
+exec /usr/bin/pycharm
