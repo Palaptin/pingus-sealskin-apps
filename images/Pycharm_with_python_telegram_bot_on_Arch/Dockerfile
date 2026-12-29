@@ -1,0 +1,114 @@
+
+FROM lscr.io/linuxserver/webtop:arch-xfce
+
+LABEL maintainer="Pingus"
+LABEL description="Arch XFCE Desktop with Selkies and PyCharm Community Edition"
+
+ENV TITLE="PyCharm Community - Arch XFCE"
+ENV LANG=de_DE.UTF-8
+ENV LANGUAGE=de_DE:de
+ENV LC_ALL=de_DE.UTF-8
+
+# --------------------------------------------------
+# System packages
+# --------------------------------------------------
+
+RUN pacman -Syu --noconfirm && \
+    pacman -S --needed --noconfirm \
+        base-devel \
+        git \
+        vi \
+        unzip \
+        webkit2gtk-4.1 \
+        go \
+        geany \
+        mypy \
+        pycharm-community-edition \
+        python-black \
+        python-pip \
+        python-yaml \
+        python-mysqlclient \
+        python-pytz \
+        python-aiohttp \
+        htop \
+        firefox \
+    && pacman -Scc --noconfirm
+
+# --------------------------------------------------
+# German locale
+# --------------------------------------------------
+
+RUN grep -qxF 'de_DE.UTF-8 UTF-8' /etc/locale.gen || \
+    echo 'de_DE.UTF-8 UTF-8' >> /etc/locale.gen && \
+    locale-gen
+
+# --------------------------------------------------
+# Install yay
+# --------------------------------------------------
+
+RUN git clone https://aur.archlinux.org/yay-git.git /tmp/yay-git && \
+    chown -R abc:abc /tmp/yay-git && \
+    su -s /bin/bash abc -c \
+        'cd /tmp/yay-git && makepkg -si --noconfirm' && \
+    rm -rf /tmp/yay-git
+
+# --------------------------------------------------
+# PyCharm desktop entry
+# --------------------------------------------------
+
+RUN mkdir -p /etc/xdg/autostart && \
+    printf '%s\n' \
+        '[Desktop Entry]' \
+        'Version=1.0' \
+        'Type=Application' \
+        'Name=PyCharm Community Edition' \
+        'Comment=Python IDE for Professional Developers' \
+        'Exec=/usr/bin/pycharm %f' \
+        'Icon=pycharm' \
+        'Terminal=false' \
+        'StartupNotify=true' \
+        'StartupWMClass=jetbrains-pycharm-ce' \
+        'Categories=Development;IDE;' \
+        > /etc/xdg/autostart/pycharm.desktop
+
+# --------------------------------------------------
+# Install PyCharm plugins
+# --------------------------------------------------
+
+RUN sudo -u abc pycharm installPlugins me.lensvol.blackconnect && \
+    sudo -u abc pycharm installPlugins org.sonarlint.idea && \
+    sudo -u abc pycharm installPlugins com.codeium.intellij && \
+    sudo -u abc pycharm installPlugins com.leinardi.pycharm.mypy
+
+# --------------------------------------------------
+# BlackConnect configuration
+# --------------------------------------------------
+
+RUN mkdir -p /home/abc/.config/JetBrains/PyCharm2026.3/options && \
+    printf '%s\n' \
+        '<application>' \
+        '  <component name="BlackConnectGlobalSettings" bindOnHostname="127.0.0.1" blackdBinaryPath="/usr/sbin/blackd"/>' \
+        '</application>' \
+        > /home/abc/.config/JetBrains/PyCharm2026.3/options/other.xml && \
+    chown -R abc:abc /home/abc/.config
+
+# --------------------------------------------------
+# Python packages
+# --------------------------------------------------
+
+RUN sudo -u abc python -m pip install \
+    --user \
+    --break-system-packages \
+    --upgrade \
+    'sqlalchemy[asyncio]' \
+    asyncmy \
+    'python-telegram-bot[all]'
+
+# --------------------------------------------------
+# Additional AUR packages
+# --------------------------------------------------
+
+RUN sudo -u abc yay -S --noconfirm \
+    python-types-pyyaml \
+    sqlacodegen
+
