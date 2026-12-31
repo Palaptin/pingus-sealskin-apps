@@ -1,6 +1,6 @@
 apps:
   - id: pycharm_with_python_telegram_bot_on_arch
-    name: - Pycharm with Python telegram bot on Arch
+    name: "Pycharm with Python telegram bot on Arch"
     url: https://www.jetbrains.com/pycharm/
 
     provider: docker
