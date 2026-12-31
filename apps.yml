@@ -1,22 +1,21 @@
+
 apps:
   - id: pycharm_with_python_telegram_bot_on_arch
-    name: "Pycharm with Python telegram bot on Arch"
-    url: https://www.jetbrains.com/pycharm/
-
+    name: "PyCharm with Python Telegram Bot on Arch"
+    logo: "https://raw.githubusercontent.com/Palaptin/pingus-sealskin-apps/main/images/Pycharm_with_python_telegram_bot_on_Arch/pycharm_with_python_telegram_bot_on_arch.png"
+    url: "https://www.jetbrains.com/pycharm/"
     provider: docker
 
     provider_config:
-      image: ghcr.io/palaptin/sealskin-pycharm_with_python_telegram_bot_on_arch:latest
+      image: "ghcr.io/palaptin/sealskin-pycharm_with_python_telegram_bot_on_arch:latest"
       port: 3000
-
-    type: app
-    nvidia_support: true
-    dri3_support: true
-    autostart: true
-    url_support: false
-    open_support: true
-
-    extensions:
-      - py
-      - pyw
-      - ipynb
+      type: app
+      nvidia_support: true
+      dri3_support: true
+      url_support: false
+      open_support: true
+      extensions:
+        - py
+        - pyw
+        - ipynb
+      autostart: true
