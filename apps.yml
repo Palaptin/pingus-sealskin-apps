@@ -1,22 +1,22 @@
 apps:
-  - id: pycharm-arch
-    name: PyCharm Community - Arch XFCE
+  - id: pycharm_with_python_telegram_bot_on_arch
+    name: - Pycharm with Python telegram bot on Arch
     url: https://www.jetbrains.com/pycharm/
+
     provider: docker
 
     provider_config:
-      image: ghcr.io/DEIN-GITHUB-USER/selkies-pycharm:latest
+      image: ghcr.io/palaptin/sealskin-pycharm_with_python_telegram_bot_on_arch:latest
       port: 3000
-      type: app
 
-      nvidia_support: true
-      dri3_support: true
+    type: app
+    nvidia_support: true
+    dri3_support: true
+    autostart: true
+    url_support: false
+    open_support: true
 
-      autostart: true
-      url_support: false
-      open_support: true
-
-      extensions:
-        - py
-        - pyw
-        - ipynb
+    extensions:
+      - py
+      - pyw
+      - ipynb
